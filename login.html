@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Login</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: white; /* PURE WHITE BACKGROUND */
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+    }
+
+    /* FLOATING MEDICAL ICONS */
+    .floating-icons span {
+        position: absolute;
+        font-size: 30px;
+        opacity: 0.50;
+        animation: floatUp 10s linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(100vh) rotate(0deg); }
+        100% { transform: translateY(-20vh) rotate(360deg); }
+    }
+
+    /* LOGIN CARD */
+    .login-container {
+        width: 350px;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 18px rgba(5,5,0,0.15);
+        position: relative;
+        z-index: 10;
+        margin: 120px auto;
+    }
+
+    .login-container h2 {
+        color: #17375e;
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .login-container input {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        font-size: 15px;
+    }
+
+    .password-box {
+        position: relative;
+    }
+
+    .toggle-btn {
+        position: absolute;
+        right: 10px;
+        top: 14px;
+        cursor: pointer;
+        color: #17375e;
+        font-size: 14px;
+    }
+
+    .login-btn {
+        width: 100%;
+        padding: 12px;
+        background: #17375e;
+        border: none;
+        border-radius: 10px;
+        color: white;
+        font-size: 17px;
+        cursor: pointer;
+        margin-top: 5px;
+    }
+
+    .login-btn:hover {
+        background: #0f2a46;
+    }
+
+    .back-link {
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    .back-link a {
+        color: #17375e;
+        text-decoration: none;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING MEDICAL ICONS -->
+<div class="floating-icons">
+    <span style="left: 5%; animation-delay: 0s;">🩺</span>
+    <span style="left: 25%; animation-delay: 2s;">💊</span>
+    <span style="left: 45%; animation-delay: 4s;">🧬</span>
+    <span style="left: 65%; animation-delay: 1s;">🩸</span>
+    <span style="left: 85%; animation-delay: 3s;">💉</span>
+    <span style="left: 15%; animation-delay: 5s;">🧪</span>
+    <span style="left: 75%; animation-delay: 4s;">🔬</span>
+</div>
+
+<!-- LOGIN BOX -->
+<div class="login-container">
+    <h2>Login</h2>
+
+    <form>
+        <input type="text" placeholder="Email or Username" required>
+
+        <div class="password-box">
+            <input type="password" id="password" placeholder="Password" required>
+            <span class="toggle-btn" onclick="togglePassword()">Show</span>
+        </div>
+
+        <button class="login-btn">Login</button>
+    </form>
+
+    <div class="back-link">
+        <a href="index.html">← Back to Home</a>
+    </div>
+</div>
+
+<script>
+function togglePassword() {
+    let pwd = document.getElementById("password");
+    let btn = document.querySelector(".toggle-btn");
+
+    if (pwd.type === "password") {
+        pwd.type = "text";
+        btn.textContent = "Hide";
+    } else {
+        pwd.type = "password";
+        btn.textContent = "Show";
+    }
+}
+</script>
+
+</body>
+</html>
